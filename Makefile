@@ -1,4 +1,4 @@
-# Wii homebrew Makefile using standard devkitPPC rules
+# Wii homebrew Makefile
 
 .SUFFIXES:
 .SECONDARY:
