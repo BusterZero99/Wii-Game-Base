@@ -13,7 +13,7 @@ TARGET   := boot
 BUILD    := build
 SOURCES  := source
 INCLUDES := include
-DATA     :=
+DATA     := data
 
 CFLAGS   := -O2 -Wall $(MACHDEP) $(INCLUDE) -DHW_RVL
 LDFLAGS  := -g $(MACHDEP) -Wl,-Map,$(notdir $@).map
