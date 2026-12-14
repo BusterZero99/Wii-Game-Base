@@ -24,7 +24,7 @@ int main(void) {
     while (1) {
         update_input();
 
-        if (home_pressed()) {
+        if (button_down(0, INPUT_HOME)) {
             break;
         }
 
