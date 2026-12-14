@@ -5,8 +5,8 @@
 #include "input.h"
 #include "video.h"
 
-extern const u8 wii_sans_ttf[];
-extern const u32 wii_sans_ttf_size;
+extern const u8 WiiSans_ttf[];
+extern const u32 WiiSans_ttf_size;
 
 int main(void) {
     if (setup_video() != 0) {
@@ -15,7 +15,7 @@ int main(void) {
 
     setup_input();
 
-    GRRLIB_ttfFont *font = GRRLIB_LoadTTF(wii_sans_ttf, wii_sans_ttf_size);
+    GRRLIB_ttfFont *font = GRRLIB_LoadTTF(WiiSans_ttf, WiiSans_ttf_size);
     if (font == NULL) {
         shutdown_video();
         return 1;
