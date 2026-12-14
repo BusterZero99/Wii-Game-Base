@@ -15,12 +15,13 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: devkitpro/devkitppc:latest
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Set up devkitPro
+        uses: devkitpro/setup-devkitpro@v1
 
       - name: Install and build GRRLIB
         shell: bash
