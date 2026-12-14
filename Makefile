@@ -23,6 +23,9 @@ LIBDIRS  := $(PORTLIBS)
 
 ifneq ($(BUILD),$(notdir $(CURDIR)))
 
+# devkitPPC Make rules cannot safely handle spaces in binary asset filenames.
+$(shell mkdir -p "$(CURDIR)/data" && cp "$(CURDIR)/data/Wii Sans.ttf" "$(CURDIR)/data/wii_sans.ttf" 2>/dev/null)
+
 export OUTPUT := $(CURDIR)/$(TARGET)
 
 export VPATH := $(foreach dir,$(SOURCES),$(CURDIR)/$(dir)) \
@@ -32,9 +35,9 @@ export DEPSDIR := $(CURDIR)/$(BUILD)
 
 CFILES   := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.c)))
 CPPFILES := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.cpp)))
-sFILES   := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.s)))
 SFILES   := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.S)))
-BINFILES := $(foreach dir,$(DATA),$(notdir $(wildcard $(dir)/*.*)))
+sFILES   := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.s)))
+BINFILES := wii_sans.ttf
 
 ifeq ($(strip $(CPPFILES)),)
 export LD := $(CC)
