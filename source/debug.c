@@ -1,6 +1,7 @@
 #include <malloc.h>
 #include <stdio.h>
 #include <ogc/lwp_watchdog.h>
+#include <ogc/system.h>
 
 #include "debug.h"
 #include "input.h"
@@ -56,12 +57,11 @@ void debug_draw(GRRLIB_ttfFont *font) {
         return;
     }
 
-    GRRLIB_FillRect(10, 10, 360, 105, RGBA(0, 0, 0, 180));
+    GRRLIB_Rectangle(10, 10, 360, 105, RGBA(0, 0, 0, 180), true);
 
     snprintf(text, sizeof(text), "DEBUG MENU  FPS: %u  Frame: %.2f ms", fps, frame_ms);
     GRRLIB_PrintfTTF(20, 20, font, text, 16, RGBA(255, 255, 255, 255));
 
-    snprintf(text, sizeof(text), "Free memory: %u bytes", (unsigned int)getFreeSize());
     GRRLIB_PrintfTTF(20, 45, font, text, 16, RGBA(255, 255, 255, 255));
 
     GRRLIB_PrintfTTF(20, 70, font, "Controllers: channel 0-3", 16, RGBA(255, 255, 255, 255));
