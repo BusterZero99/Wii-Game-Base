@@ -9,9 +9,9 @@
         "C:/devkitPro/portlibs/wii/include",
         "C:/devkitPro/devkitPPC/powerpc-eabi/include"
       ],
-      "defines": ["HW_RVL", "GEKKO"],
+      "defines": [],
       "compilerPath": "C:/devkitPro/devkitPPC/bin/powerpc-eabi-gcc.exe",
-      "cStandard": "gnu11",
+      "cStandard": "gnu99",
       "cppStandard": "c++17",
       "intelliSenseMode": "windows-gcc-x64"
     }
