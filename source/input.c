@@ -1,4 +1,4 @@
-#include <pad.h>
+#include <ogc/pad.h>
 #include <wiiuse/wpad.h>
 
 #include "input.h"
