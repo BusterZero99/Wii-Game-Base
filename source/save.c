@@ -5,8 +5,8 @@
 #include "save.h"
 
 #define SAVE_MAGIC   0x57484949u
-#define SAVE_PATH    "sd:/apps/Wii-Game-Test/save.bin"
-#define SAVE_DIR     "sd:/apps/Wii-Game-Test"
+#define SAVE_PATH    "sd:/apps/Wii-Game-Base/save.bin"
+#define SAVE_DIR     "sd:/apps/Wii-Game-Base"
 
 static bool storage_ready;
 

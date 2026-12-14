@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <app version="1">
-  <name>Test Game</name>
+  <name>Wii Game Base</name>
   <coder>BusterZero99</coder>
   <version>1.0</version>
-  <short_description>Test Game</short_description>
-  <long_description>A Test Game for the Wii.</long_description>
+  <short_description>A Game Base</short_description>
+  <long_description>A Boilerplate Base Game for the Wii.</long_description>
 </app>
