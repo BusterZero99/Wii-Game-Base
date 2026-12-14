@@ -62,10 +62,8 @@ void debug_draw(GRRLIB_ttfFont *font) {
     snprintf(text, sizeof(text), "DEBUG MENU  FPS: %u  Frame: %.2f ms", fps, frame_ms);
     GRRLIB_PrintfTTF(20, 20, font, text, 16, RGBA(255, 255, 255, 255));
 
-    GRRLIB_PrintfTTF(20, 45, font, text, 16, RGBA(255, 255, 255, 255));
-
-    GRRLIB_PrintfTTF(20, 70, font, "Controllers: channel 0-3", 16, RGBA(255, 255, 255, 255));
-    GRRLIB_PrintfTTF(20, 95, font, "Press MINUS to toggle", 16, RGBA(255, 255, 255, 255));
+    GRRLIB_PrintfTTF(20, 45, font, "Controllers: channel 0-3", 16, RGBA(255, 255, 255, 255));
+    GRRLIB_PrintfTTF(20, 70, font, "Press MINUS to toggle", 16, RGBA(255, 255, 255, 255));
 }
 
 #else
