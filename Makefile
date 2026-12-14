@@ -16,6 +16,11 @@ INCLUDES := include
 DATA     := data
 
 CFLAGS   := -O2 -Wall $(MACHDEP) $(INCLUDE) -DHW_RVL
+
+ifeq ($(DEBUG_BUILD),1)
+CFLAGS += -DDEBUG_BUILD
+endif
+
 LDFLAGS  := -g $(MACHDEP) -Wl,-Map,$(notdir $@).map
 
 LIBS     := -lgrrlib -lpngu `$(PREFIX)pkg-config freetype2 libpng libjpeg --libs` -lfat -lwiiuse -lbte -logc -lm

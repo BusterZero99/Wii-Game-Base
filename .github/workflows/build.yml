@@ -35,39 +35,58 @@ jobs:
           tar -xzf /tmp/GRRLIB.tar.gz --strip-components=1 -C /tmp/GRRLIB
           make -C /tmp/GRRLIB/GRRLIB clean all install
 
-      - name: Build boot.dol
+      - name: Build release boot.dol
         shell: bash
-        run: make
+        run: make clean && make
+
+      - name: Build debug boot.dol
+        shell: bash
+        run: |
+          make clean
+          make DEBUG_BUILD=1
+          cp boot.dol boot-debug.dol
+          make clean
+          make
 
       - name: Verify build output
         shell: bash
         run: |
           test -f boot.dol
+          test -f boot-debug.dol
           test -f meta.xml
           test -f README.md
 
-      - name: Package Wii application
+      - name: Package Wii applications
         shell: bash
         run: |
-          rm -rf package Wii-Game-Base.zip
-          mkdir package
+          rm -rf package package-debug Wii-Game-Base.zip Wii-Game-Base-debug.zip
+          mkdir package package-debug
           cp boot.dol package/boot.dol
           cp meta.xml package/meta.xml
           cp README.md package/README.md
+          cp boot-debug.dol package-debug/boot.dol
+          cp meta.xml package-debug/meta.xml
+          cp README.md package-debug/README.md
           python3 - <<'PY'
           import zipfile
 
-          with zipfile.ZipFile("Wii-Game-Base.zip", "w", zipfile.ZIP_DEFLATED) as archive:
-              archive.write("package/boot.dol", "boot.dol")
-              archive.write("package/meta.xml", "meta.xml")
-              archive.write("package/README.md", "README.md")
+          for directory, filename in (
+              ("package", "Wii-Game-Base.zip"),
+              ("package-debug", "Wii-Game-Base-debug.zip"),
+          ):
+              with zipfile.ZipFile(filename, "w", zipfile.ZIP_DEFLATED) as archive:
+                  archive.write(f"{directory}/boot.dol", "boot.dol")
+                  archive.write(f"{directory}/meta.xml", "meta.xml")
+                  archive.write(f"{directory}/README.md", "README.md")
           PY
 
-      - name: Upload ZIP artifact
+      - name: Upload ZIP artifacts
         uses: actions/upload-artifact@v4
         with:
           name: Wii-Game-Base
-          path: Wii-Game-Base.zip
+          path: |
+            Wii-Game-Base.zip
+            Wii-Game-Base-debug.zip
           if-no-files-found: error
 
       - name: Move latest tag to current commit
@@ -89,7 +108,9 @@ jobs:
           name: Latest Development Build
           prerelease: false
           make_latest: true
-          files: Wii-Game-Base.zip
+          files: |
+            Wii-Game-Base.zip
+            Wii-Game-Base-debug.zip
           fail_on_unmatched_files: true
 
       - name: Create GitHub release
