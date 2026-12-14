@@ -2,11 +2,8 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "config.h"
 #include "save.h"
-
-#define SAVE_MAGIC   0x57484949u
-#define SAVE_PATH    "sd:/apps/Wii-Game-Base/save.bin"
-#define SAVE_DIR     "sd:/apps/Wii-Game-Base"
 
 static bool storage_ready;
 
@@ -15,7 +12,7 @@ bool save_init(void) {
 
     if (storage_ready) {
         mkdir("sd:/apps", 0777);
-        mkdir(SAVE_DIR, 0777);
+        mkdir(SAVE_APP_DIR, 0777);
         storage_ready = true;
     }
 
@@ -36,7 +33,7 @@ bool save_load(SaveData *data) {
         return false;
     }
 
-    FILE *file = fopen(SAVE_PATH, "rb");
+    FILE *file = fopen(SAVE_FILE_PATH, "rb");
     if (file == NULL) {
         save_defaults(data);
         return false;
@@ -66,7 +63,7 @@ bool save_write(const SaveData *data) {
         return false;
     }
 
-    FILE *file = fopen(SAVE_PATH, "wb");
+    FILE *file = fopen(SAVE_FILE_PATH, "wb");
     if (file == NULL) {
         return false;
     }

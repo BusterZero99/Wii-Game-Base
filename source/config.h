@@ -18,4 +18,8 @@ extern const u32 WiiSans_ttf_size;
 #define TEST_TITLE_TEXT       "Test Text"
 #define HOME_EXIT_TEXT        "Press HOME to exit"
 
+#define SAVE_APP_DIR          "sd:/apps/Wii-Game-Base"
+#define SAVE_FILE_PATH        SAVE_APP_DIR "/save.bin"
+#define SAVE_MAGIC   0x57484949u
+
 #endif
