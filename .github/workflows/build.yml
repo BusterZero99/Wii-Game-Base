@@ -27,11 +27,10 @@ jobs:
         run: |
           rm -rf /tmp/GRRLIB /tmp/GRRLIB.tar.gz
           curl --fail --location --retry 3 \
-            https://github.com/GRRLIB/GRRLIB/archive/refs/heads/master.tar.gz \
+            https://github.com/GRRLIB/GRRLIB/archive/refs/tags/v4.6.1.tar.gz \
             --output /tmp/GRRLIB.tar.gz
           mkdir -p /tmp/GRRLIB
           tar -xzf /tmp/GRRLIB.tar.gz --strip-components=1 -C /tmp/GRRLIB
-          make -C /tmp/GRRLIB/lib/pngu clean all install
           make -C /tmp/GRRLIB/GRRLIB clean all install
 
       - name: Build boot.dol
