@@ -84,7 +84,9 @@ void update_input(void) {
         wpad_down[i] = WPAD_ButtonsDown(i);
         wpad_held[i] = WPAD_ButtonsHeld(i);
         wpad_up[i] = WPAD_ButtonsUp(i);
-        wpad_connected[i] = WPAD_IsConnected(i);
+
+        u32 expansion = 0;
+        wpad_connected[i] = WPAD_Probe(i, &expansion) == 0;
 
         gc_down[i] = PAD_ButtonsDown(i);
         gc_held[i] = PAD_ButtonsHeld(i);
