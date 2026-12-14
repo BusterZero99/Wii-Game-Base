@@ -27,7 +27,8 @@ jobs:
         run: |
           dkp-pacman -Sy --noconfirm libfat-ogc ppc-libpng ppc-freetype ppc-libjpeg-turbo
           git clone --depth 1 https://github.com/GRRLIB/GRRLIB.git /tmp/grrlib
-          make -C /tmp/grrlib clean all install
+          make -C /tmp/grrlib/lib/pngu clean all install
+          make -C /tmp/grrlib/GRRLIB clean all install
 
       - name: Build boot.dol
         shell: bash
