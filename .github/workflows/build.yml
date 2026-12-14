@@ -22,6 +22,19 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Install GRRLIB dependencies
+        shell: bash
+        run: |
+          dkp-pacman -Sy --noconfirm
+          dkp-pacman -S --needed --noconfirm libfat-ogc ppc-libpng ppc-freetype ppc-libjpeg-turbo
+
+      - name: Install GRRLIB
+        shell: bash
+        run: |
+          rm -rf /tmp/GRRLIB
+          git clone --depth 1 https://github.com/GRRLIB/GRRLIB.git /tmp/GRRLIB
+          make -C /tmp/GRRLIB clean all install
+
       - name: Build boot.dol
         shell: bash
         run: make
