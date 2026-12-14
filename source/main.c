@@ -1,6 +1,4 @@
 #include <grrlib.h>
-#include <asndlib.h>
-#include <aesndlib.h>
 #include <stdlib.h>
 #include <stdio.h>
 

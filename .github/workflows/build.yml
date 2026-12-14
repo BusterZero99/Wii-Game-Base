@@ -22,6 +22,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Install Wii port libraries
+        shell: bash
+        run: |
+          dkp-pacman -Sy --noconfirm wii-portlibs
+
       - name: Build boot.dol
         shell: bash
         run: make

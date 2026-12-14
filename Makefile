@@ -18,7 +18,7 @@ DATA     := data
 CFLAGS   := -O2 -Wall $(MACHDEP) $(INCLUDE) -DHW_RVL
 LDFLAGS  := -g $(MACHDEP) -Wl,-Map,$(notdir $@).map
 
-LIBS     := -lfat -lwiiuse -lbte -logc -lm
+LIBS     := -lgrrlib -lfreetype -ljpeg -lpng -lz -lbz2 -lfat -lwiiuse -lbte -logc -lm
 LIBDIRS  :=
 
 ifneq ($(BUILD),$(notdir $(CURDIR)))
