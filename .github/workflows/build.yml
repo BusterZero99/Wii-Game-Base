@@ -21,12 +21,22 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up devkitPro
-        uses: devkitpro/setup-devkitpro@v1
+        shell: bash
+        run: |
+          curl -fsSL https://apt.devkitpro.org/install-devkitpro-pacman -o install-devkitpro-pacman
+          chmod +x install-devkitpro-pacman
+          sudo ./install-devkitpro-pacman
+          sudo dkp-pacman -Syu --noconfirm
+          sudo dkp-pacman -S --needed --noconfirm wii-dev libfat-ogc ppc-libpng ppc-freetype ppc-libjpeg-turbo
+          {
+            echo 'DEVKITPRO=/opt/devkitpro'
+            echo 'DEVKITPPC=/opt/devkitpro/devkitPPC'
+            echo 'DEVKITARM=/opt/devkitpro/devkitARM'
+          } >> "$GITHUB_ENV"
 
       - name: Install and build GRRLIB
         shell: bash
         run: |
-          dkp-pacman -Sy --noconfirm libfat-ogc ppc-libpng ppc-freetype ppc-libjpeg-turbo
           git clone --depth 1 https://github.com/GRRLIB/GRRLIB.git /tmp/grrlib
           make -C /tmp/grrlib/GRRLIB clean all install
 
