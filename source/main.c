@@ -19,7 +19,9 @@ int main(void) {
             break;
         }
 
-        GRRLIB_FillScreen(RGBA(182, 0, 17, 1));
+        GRRLIB_FillScreen(RGBA(182, 0, 17, 255));
+        GRRLIB_PrintfSystemFont(50, 50, "Test Text", 32, RGBA(255, 255, 255, 255));
+        GRRLIB_PrintfSystemFont(50, 90, "Press HOME to exit", 20, RGBA(255, 255, 255, 255));
         GRRLIB_Render();
     }
 
