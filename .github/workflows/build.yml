@@ -22,10 +22,12 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Install Wii port libraries
+      - name: Install and build GRRLIB
         shell: bash
         run: |
-          dkp-pacman -Sy --noconfirm wii-portlibs
+          dkp-pacman -Sy --noconfirm libfat-ogc ppc-libpng ppc-freetype ppc-libjpeg-turbo
+          git clone --depth 1 https://github.com/GRRLIB/GRRLIB.git /tmp/grrlib
+          make -C /tmp/grrlib clean all install
 
       - name: Build boot.dol
         shell: bash

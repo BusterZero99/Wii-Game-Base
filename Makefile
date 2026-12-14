@@ -18,8 +18,8 @@ DATA     := data
 CFLAGS   := -O2 -Wall $(MACHDEP) $(INCLUDE) -DHW_RVL
 LDFLAGS  := -g $(MACHDEP) -Wl,-Map,$(notdir $@).map
 
-LIBS     := -lgrrlib -lfreetype -ljpeg -lpng -lz -lbz2 -lfat -lwiiuse -lbte -logc -lm
-LIBDIRS  :=
+LIBS     := -lgrrlib -lpngu `$(PREFIX)pkg-config freetype2 libpng libjpeg --libs` -lfat -lwiiuse -lbte -logc -lm
+LIBDIRS  := $(PORTLIBS)
 
 ifneq ($(BUILD),$(notdir $(CURDIR)))
 
