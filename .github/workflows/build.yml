@@ -1,0 +1,62 @@
+name: Build Wii Application
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitppc:latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build boot.dol
+        shell: bash
+        run: make
+
+      - name: Verify build output
+        shell: bash
+        run: |
+          test -f boot.dol
+          test -f meta.xml
+
+      - name: Package Wii application
+        shell: bash
+        run: |
+          rm -rf package Wii-Game-Test.zip
+          mkdir package
+          cp boot.dol package/boot.dol
+          cp meta.xml package/meta.xml
+          python3 - <<'PY'
+          import zipfile
+
+          with zipfile.ZipFile("Wii-Game-Test.zip", "w", zipfile.ZIP_DEFLATED) as archive:
+              archive.write("package/boot.dol", "boot.dol")
+              archive.write("package/meta.xml", "meta.xml")
+          PY
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Wii-Game-Test
+          path: Wii-Game-Test.zip
+          if-no-files-found: error
+
+      - name: Create GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Wii-Game-Test.zip
+          generate_release_notes: true
