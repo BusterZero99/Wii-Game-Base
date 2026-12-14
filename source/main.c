@@ -3,11 +3,9 @@
 #include <stdio.h>
 
 #include "debug.h"
+#include "config.h"
 #include "input.h"
 #include "video.h"
-
-extern const u8 WiiSans_ttf[];
-extern const u32 WiiSans_ttf_size;
 
 int main(void) {
     if (setup_video() != 0) {
@@ -35,9 +33,9 @@ int main(void) {
             break;
         }
 
-        GRRLIB_FillScreen(RGBA(182, 0, 17, 255));
-        GRRLIB_PrintfTTF(50, 50, font, "Test Text", 32, RGBA(255, 255, 255, 255));
-        GRRLIB_PrintfTTF(50, 90, font, "Press HOME to exit", 20, RGBA(255, 255, 255, 255));
+        GRRLIB_FillScreen(BACKGROUND_COLOUR);
+        GRRLIB_PrintfTTF(TEXT_MARGIN_X, TITLE_TEXT_Y, font, TEST_TITLE_TEXT, TITLE_TEXT_SIZE, TEXT_COLOUR);
+        GRRLIB_PrintfTTF(TEXT_MARGIN_X, BODY_FIRST_TEXT_Y, font, HOME_EXIT_TEXT, BODY_TEXT_SIZE, TEXT_COLOUR);
         debug_draw(font);
         GRRLIB_Render();
         debug_end_frame();
