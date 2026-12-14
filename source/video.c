@@ -1,4 +1,5 @@
-#include <grrlib.h>
+#include <gccore.h>
+#include <malloc.h>
 
 #include "video.h"
 
