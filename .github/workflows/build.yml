@@ -74,7 +74,7 @@ jobs:
         with:
           tag_name: latest
           name: Latest Development Build
-          prerelease: true
+          prerelease: false
           files: Wii-Game-Test.zip
           fail_on_unmatched_files: true
 
