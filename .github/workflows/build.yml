@@ -42,6 +42,7 @@ jobs:
         run: |
           test -f boot.dol
           test -f meta.xml
+          test -f README.md
 
       - name: Package Wii application
         shell: bash
@@ -50,12 +51,14 @@ jobs:
           mkdir package
           cp boot.dol package/boot.dol
           cp meta.xml package/meta.xml
+          cp README.md package/README.md
           python3 - <<'PY'
           import zipfile
 
           with zipfile.ZipFile("Wii-Game-Test.zip", "w", zipfile.ZIP_DEFLATED) as archive:
               archive.write("package/boot.dol", "boot.dol")
               archive.write("package/meta.xml", "meta.xml")
+              archive.write("package/README.md", "README.md")
           PY
 
       - name: Upload ZIP artifact
