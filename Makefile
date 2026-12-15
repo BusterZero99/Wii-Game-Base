@@ -7,12 +7,14 @@ ifeq ($(strip $(DEVKITPPC)),)
 $(error "Please set DEVKITPPC in your environment. export DEVKITPPC=<path to>devkitPPC")
 endif
 
+ROOT_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+
 include $(DEVKITPPC)/wii_rules
 
 TARGET   := boot
 BUILD    := build
 SOURCES  := src
-SOURCE_DIRS := $(shell find $(SOURCES) -type d)
+SOURCE_DIRS := $(shell find $(ROOT_DIR)/$(SOURCES) -type d)
 INCLUDES := include
 DATA     := data
 
@@ -29,12 +31,12 @@ LIBDIRS  := $(PORTLIBS)
 
 ifneq ($(BUILD),$(notdir $(CURDIR)))
 
-export OUTPUT := $(CURDIR)/$(TARGET)
+export OUTPUT := $(ROOT_DIR)/$(TARGET)
 
-export VPATH := $(foreach dir,$(SOURCE_DIRS),$(CURDIR)/$(dir)) \
-$(foreach dir,$(DATA),$(CURDIR)/$(dir))
+export VPATH := $(SOURCE_DIRS) \
+$(ROOT_DIR)/$(DATA)
 
-export DEPSDIR := $(CURDIR)/$(BUILD)
+export DEPSDIR := $(ROOT_DIR)/$(BUILD)
 
 CFILES   := $(foreach dir,$(SOURCE_DIRS),$(notdir $(wildcard $(dir)/*.c)))
 CPPFILES := $(foreach dir,$(SOURCE_DIRS),$(notdir $(wildcard $(dir)/*.cpp)))
@@ -50,23 +52,23 @@ endif
 
 export OFILES := $(addsuffix .o,$(BINFILES)) $(CPPFILES:.cpp=.o) $(CFILES:.c=.o) $(sFILES:.s:.o) $(SFILES:.S:.o)
 
-export INCLUDE := $(foreach dir,$(INCLUDES),-I$(CURDIR)/$(dir)) \
+export INCLUDE := $(foreach dir,$(INCLUDES),-I$(ROOT_DIR)/$(dir)) \
 $(foreach dir,$(LIBDIRS),-I$(dir)/include) \
--I$(CURDIR)/$(BUILD) \
+-I$(ROOT_DIR)/$(BUILD) \
 -I$(LIBOGC_INC)
 
 export LIBPATHS := $(foreach dir,$(LIBDIRS),-L$(dir)/lib) -L$(LIBOGC_LIB)
 
-export OUTPUT := $(CURDIR)/$(TARGET)
+export OUTPUT := $(ROOT_DIR)/$(TARGET)
 .PHONY: $(BUILD) clean
 
 $(BUILD):
 	@[ -d $@ ] || mkdir -p $@
-	@$(MAKE) --no-print-directory -C $(BUILD) -f $(CURDIR)/Makefile
+	@$(MAKE) --no-print-directory -C $(ROOT_DIR)/$(BUILD) -f $(ROOT_DIR)/Makefile
 
 clean:
 	@echo clean ...
-	@rm -fr $(BUILD) $(OUTPUT).elf $(OUTPUT).dol
+	@rm -fr $(ROOT_DIR)/$(BUILD) $(OUTPUT).elf $(OUTPUT).dol
 
 run:
 	wiiload $(OUTPUT).dol

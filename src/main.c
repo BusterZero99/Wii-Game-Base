@@ -1,5 +1,6 @@
 #include <grrlib.h>
 
+#include "config.h"
 #include "debug.h"
 #include "input.h"
 #include "scene_manager.h"
