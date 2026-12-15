@@ -4,7 +4,7 @@
       "name": "Win32",
       "includePath": [
         "${workspaceFolder}/include",
-        "${workspaceFolder}/source",
+        "${workspaceFolder}/src",
         "C:/devkitPro/libogc/include",
         "C:/devkitPro/portlibs/wii/include",
         "C:/devkitPro/devkitPPC/powerpc-eabi/include"

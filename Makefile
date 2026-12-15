@@ -11,7 +11,7 @@ include $(DEVKITPPC)/wii_rules
 
 TARGET   := boot
 BUILD    := build
-SOURCES  := source
+SOURCES  := src
 INCLUDES := include
 DATA     := data
 
