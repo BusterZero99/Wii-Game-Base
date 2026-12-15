@@ -12,6 +12,7 @@ include $(DEVKITPPC)/wii_rules
 TARGET   := boot
 BUILD    := build
 SOURCES  := src
+SOURCE_DIRS := $(shell find $(SOURCES) -type d)
 INCLUDES := include
 DATA     := data
 
@@ -30,15 +31,15 @@ ifneq ($(BUILD),$(notdir $(CURDIR)))
 
 export OUTPUT := $(CURDIR)/$(TARGET)
 
-export VPATH := $(foreach dir,$(SOURCES),$(CURDIR)/$(dir)) \
+export VPATH := $(foreach dir,$(SOURCE_DIRS),$(CURDIR)/$(dir)) \
 $(foreach dir,$(DATA),$(CURDIR)/$(dir))
 
 export DEPSDIR := $(CURDIR)/$(BUILD)
 
-CFILES   := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.c)))
-CPPFILES := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.cpp)))
-SFILES   := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.S)))
-sFILES   := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.s)))
+CFILES   := $(foreach dir,$(SOURCE_DIRS),$(notdir $(wildcard $(dir)/*.c)))
+CPPFILES := $(foreach dir,$(SOURCE_DIRS),$(notdir $(wildcard $(dir)/*.cpp)))
+SFILES   := $(foreach dir,$(SOURCE_DIRS),$(notdir $(wildcard $(dir)/*.S)))
+sFILES   := $(foreach dir,$(SOURCE_DIRS),$(notdir $(wildcard $(dir)/*.s)))
 BINFILES := WiiSans.ttf
 
 ifeq ($(strip $(CPPFILES)),)
